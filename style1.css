@@ -1,0 +1,49 @@
+:root {
+    --dark-bg: #0f0f23; --blue: #1e3a8a; --white: #ffffff; --accent: #3b82f6;
+    --shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--dark-bg); color: var(--white); font-family: 'Segoe UI', sans-serif; line-height: 1.6; }
+
+.navbar { background: rgba(15,15,35,0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; padding: 1rem 2rem; }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; background: linear-gradient(45deg, var(--accent), var(--white)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-menu { display: flex; list-style: none; gap: 2rem; align-items: center; }
+.nav-menu a { color: var(--white); text-decoration: none; transition: all 0.3s; }
+.nav-menu a:hover { color: var(--accent); transform: translateY(-2px); }
+.cart-count { background: var(--accent); padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; }
+
+.hero { background: linear-gradient(135deg, var(--blue) 0%, var(--dark-bg) 100%); height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero h1 { font-size: 4rem; margin-bottom: 1rem; animation: fadeInUp 1s forwards; }
+.hero p { font-size: 1.5rem; margin-bottom: 3rem; animation: fadeInUp 1s 0.3s forwards; }
+.search-bar { display: flex; gap: 1rem; max-width: 500px; width: 100%; animation: fadeInUp 1s 0.6s forwards; }
+.search-bar input { flex: 1; padding: 1rem; background: rgba(255,255,255,0.1); border: 1px solid var(--accent); border-radius: 50px; color: var(--white); }
+.search-bar button { padding: 1rem 2rem; background: var(--accent); border: none; border-radius: 50px; color: var(--dark-bg); font-weight: bold; cursor: pointer; }
+
+.products { padding: 8rem 2rem 4rem; }
+h2 { text-align: center; font-size: 3rem; margin-bottom: 4rem; background: linear-gradient(45deg, var(--white), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.product-card { background: rgba(30,58,138,0.3); border: 1px solid var(--accent); border-radius: 20px; overflow: hidden; transition: all 0.4s; cursor: pointer; }
+.product-card:hover { transform: translateY(-20px); box-shadow: var(--shadow); border-color: var(--white); }
+.product-card img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.5s; }
+.product-card:hover img { transform: scale(1.1); }
+.product-info { padding: 1.5rem; }
+.product-info h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.price { font-size: 1.8rem; color: var(--accent); font-weight: bold; margin-bottom: 1rem; }
+.add-btn { width: 100%; padding: 1rem; background: var(--accent); color: var(--dark-bg); border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+.add-btn:hover { background: var(--white); transform: scale(1.02); }
+
+#lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.lightbox-content { position: relative; max-width: 90%; max-height: 90%; }
+#lightbox-img { max-width: 100%; max-height: 70vh; border-radius: 20px; }
+.lightbox-thumbs { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 3px solid transparent; transition: all 0.3s; }
+.thumb:hover { border-color: var(--accent); transform: scale(1.1); }
+.lightbox-close { position: absolute; top: -50px; right: 0; font-size: 2.5rem; color: white; cursor: pointer; }
+
+footer { background: var(--blue); text-align: center; padding: 2rem; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) { .nav-menu { display: none; } .hero h1 { font-size: 2.5rem; } h2 { font-size: 2rem; } }
